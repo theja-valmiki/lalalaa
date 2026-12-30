@@ -1,0 +1,6 @@
+version: 2
+updates:
+  - {package-ecosystem: npm, directory: /, schedule: {interval: weekly}}
+  - {package-ecosystem: maven, directory: /backend/lalalaa-api, schedule: {interval: weekly}}
+  - {package-ecosystem: github-actions, directory: /, schedule: {interval: weekly}}
+  - {package-ecosystem: docker, directory: /backend/lalalaa-api, schedule: {interval: weekly}}
