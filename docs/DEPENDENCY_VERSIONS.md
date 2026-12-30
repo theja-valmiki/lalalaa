@@ -58,4 +58,4 @@ Development services use postgis/postgis:16-3.5-alpine and redis:7-alpine. CI us
 
 ## Security overrides
 
-The workspace pins patched versions of PostCSS, tar, decode-uri-component, domutils and image-size. The query-string 7.1.3 patch accepts the decoder's ES module default export. Keep Node at 22.14 or newer. Recheck these overrides when upgrading Expo and remove them once upstream ranges include secure versions. Use the frozen lockfile in CI.
+The workspace pins patched versions of PostCSS, tar, decode-uri-component, domutils and Metro. Metro 0.83.8 removes the vulnerable image-size dependency while preserving asset bundling. The query-string 7.1.3 patch accepts the decoder's ES module default export. Keep Node at 22.14 or newer. Recheck these overrides when upgrading Expo and remove them once upstream ranges include secure versions. Use the frozen lockfile in CI.
