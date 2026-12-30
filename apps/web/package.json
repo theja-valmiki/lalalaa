@@ -1,0 +1,40 @@
+{
+  "name": "@lalalaa/web",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "react": "19.1.0",
+    "zustand": "^5",
+    "@tanstack/react-query": "^5",
+    "react-hook-form": "^7",
+    "zod": "^4",
+    "axios": "^1",
+    "i18next": "^25",
+    "@lalalaa/shared-types": "workspace:*",
+    "@lalalaa/shared-utils": "workspace:*",
+    "@lalalaa/api-client": "workspace:*",
+    "@lalalaa/design-tokens": "workspace:*",
+    "react-dom": "19.1.0",
+    "@mui/material": "^7",
+    "@emotion/react": "^11",
+    "@emotion/styled": "^11",
+    "react-router-dom": "^7",
+    "lucide-react": "^0.562.0"
+  },
+  "devDependencies": {
+    "@types/react": "~19.1.10",
+    "@types/react-dom": "~19.1.7",
+    "vite": "^7",
+    "@vitejs/plugin-react": "^5",
+    "vitest": "^3",
+    "jsdom": "^26",
+    "@testing-library/react": "^16",
+    "@testing-library/dom": "^10"
+  }
+}

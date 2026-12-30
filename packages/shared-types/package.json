@@ -1,0 +1,10 @@
+{
+  "name": "@lalalaa/shared-types",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "main": "src/index.ts",
+  "types": "src/index.ts"
+}
