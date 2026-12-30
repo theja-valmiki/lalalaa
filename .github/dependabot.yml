@@ -1,6 +1,28 @@
 version: 2
 updates:
-  - {package-ecosystem: npm, directory: /, schedule: {interval: weekly}}
-  - {package-ecosystem: maven, directory: /backend/lalalaa-api, schedule: {interval: weekly}}
-  - {package-ecosystem: github-actions, directory: /, schedule: {interval: weekly}}
-  - {package-ecosystem: docker, directory: /backend/lalalaa-api, schedule: {interval: weekly}}
+  - package-ecosystem: npm
+    directory: /
+    schedule: {interval: weekly}
+    groups:
+      workspace:
+        patterns: ['*']
+        update-types: [minor, patch]
+    open-pull-requests-limit: 2
+  - package-ecosystem: maven
+    directory: /backend/lalalaa-api
+    schedule: {interval: weekly}
+    groups:
+      backend:
+        patterns: ['*']
+    open-pull-requests-limit: 1
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: {interval: weekly}
+    groups:
+      actions:
+        patterns: ['*']
+    open-pull-requests-limit: 1
+  - package-ecosystem: docker
+    directory: /backend/lalalaa-api
+    schedule: {interval: weekly}
+    open-pull-requests-limit: 1

@@ -5,7 +5,7 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "dev": "expo start",
-    "test": "jest --runInBand",
+    "test": "jest --runInBand --detectOpenHandles",
     "build": "tsc --noEmit"
   },
   "dependencies": {

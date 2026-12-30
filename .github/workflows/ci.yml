@@ -1,9 +1,14 @@
 name: Foundation
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    branches-ignore: ["dependabot/**"]
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   clients:
+    timeout-minutes: 12
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -13,9 +18,9 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm typecheck
-      - run: pnpm -r test
       - run: pnpm -r build
       - run: pnpm --filter @lalalaa/mobile exec expo export --platform android
+      - run: pnpm -r test
   backend:
     runs-on: ubuntu-latest
     steps:
