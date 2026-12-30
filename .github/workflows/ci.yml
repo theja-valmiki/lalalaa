@@ -20,6 +20,7 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm -r build
       - run: pnpm --filter @lalalaa/mobile exec expo export --platform android
+      - run: pnpm --filter @lalalaa/mobile exec expo export --platform ios --output-dir dist/ios
       - run: pnpm -r test
   backend:
     runs-on: ubuntu-latest
@@ -55,7 +56,7 @@ jobs:
           curl -fsS http://localhost:8081/status | grep 'packager-status:running'
           for port in 3000 3001; do
             google-chrome --headless --disable-gpu --virtual-time-budget=8000 --dump-dom "http://localhost:$port" > /tmp/page.html
-            grep 'API connected' /tmp/page.html
+            grep -q 'API connected' /tmp/page.html
           done
       - if: failure()
         run: docker compose --profile full logs --tail 40

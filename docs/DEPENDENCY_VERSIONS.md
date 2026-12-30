@@ -1,6 +1,6 @@
 # Dependency versions
 
-Use Java 21 LTS, Maven Wrapper 3.3.4 with Maven 3.9.11, Spring Boot 3.5.12 and Springdoc 2.8.16. Boot manages Hibernate Spatial 6.6.44.Final, Flyway 11.7.2, PostgreSQL JDBC 42.7.10, Micrometer 1.15.10, OpenTelemetry 1.49.0, JUnit Jupiter 5.12.2, Mockito 5.17.0, Testcontainers 1.21.4 and REST Assured 5.5.7. See backend/lalalaa-api/pom.xml and run the Maven Wrapper with dependency:tree for transitives.
+Use Java 21 LTS, Maven Wrapper 3.3.4 with Maven 3.9.11, Spring Boot 3.5.12 and Springdoc 2.8.16. Boot manages Hibernate Spatial 6.6.44.Final, Flyway 11.7.2, Micrometer 1.15.10, OpenTelemetry 1.49.0, JUnit Jupiter 5.12.2, Mockito 5.17.0, Testcontainers 1.21.4 and REST Assured 5.5.7. PostgreSQL JDBC is pinned to 42.7.12 for security updates. See backend/lalalaa-api/pom.xml and run the Maven Wrapper with dependency:tree for transitives.
 
 Development services use postgis/postgis:16-3.5-alpine and redis:7-alpine. CI uses Node 22 with pnpm 10.32.1. The following direct dependencies come from pnpm-lock.yaml.
 
@@ -55,3 +55,7 @@ Development services use postgis/postgis:16-3.5-alpine and redis:7-alpine. CI us
 | vitest | 3.2.7 |
 | zod | 4.6.7 |
 | zustand | 5.1.1 |
+
+## Security overrides
+
+The workspace pins patched versions of PostCSS, tar, decode-uri-component, domutils and image-size. The query-string 7.1.3 patch accepts the decoder's ES module default export. Keep Node at 22.14 or newer. Recheck these overrides when upgrading Expo and remove them once upstream ranges include secure versions. Use the frozen lockfile in CI.
