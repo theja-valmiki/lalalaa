@@ -42,11 +42,25 @@ jobs:
           echo "DB_PASSWORD=$(openssl rand -hex 24)" >> .env
           docker compose --profile full config -q
           docker compose --profile full build
+          docker compose --profile full up -d --wait --wait-timeout 240
+          for path in api/v1/health actuator/health actuator/health/liveness actuator/health/readiness; do
+            curl -fsS "http://localhost:8080/$path" | grep UP
+          done
+          curl -fsS http://localhost:8080/v3/api-docs | grep -q '/api/v1/health'
+          curl -fsS http://localhost:8081/status | grep 'packager-status:running'
+          for port in 3000 3001; do
+            google-chrome --headless --disable-gpu --virtual-time-budget=8000 --dump-dom "http://localhost:$port" > /tmp/page.html
+            grep 'API connected' /tmp/page.html
+          done
+      - if: failure()
+        run: docker compose --profile full logs --tail 40
+      - if: always()
+        run: docker compose --profile full down
   dependencies:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: aquasecurity/trivy-action@0.33.1
+      - uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: fs
           severity: CRITICAL,HIGH
